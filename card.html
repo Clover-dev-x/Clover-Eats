@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clover Eats — Digital Card</title>
+  <meta name="description" content="Clover Eats helps restaurants manage QR ordering, kitchen operations and GST billing.">
+  <meta name="theme-color" content="#05474a">
+  <link rel="icon" href="images-20261219T180536Z-1-001/images/favicon.png">
+  <link rel="stylesheet" href="card.css">
+</head>
+<body>
+  <main class="card-shell">
+    <article class="digital-card" aria-labelledby="company-name">
+      <div class="card-top">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="images-20261219T180536Z-1-001/images/clover-logo.png" alt="">
+        </span>
+        <p class="eyebrow">Restaurant technology</p>
+        <h1 id="company-name">Clover <span>Eats</span></h1>
+        <p class="tagline">From the first scan<br>to the final bill.</p>
+      </div>
+
+      <div class="card-body">
+        <p class="summary">QR ordering, live kitchen operations and GST billing—working together in one simple system.</p>
+
+        <ul class="services" aria-label="Clover Eats services">
+          <li>QR ordering</li>
+          <li>Kitchen screen</li>
+          <li>GST billing</li>
+        </ul>
+
+        <div class="card-link">
+          <div>
+            <span>Visit us</span>
+            <a href="https://eats.clover-x.in" target="_blank" rel="noopener">eats.clover-x.in</a>
+          </div>
+          <a class="qr" href="https://eats.clover-x.in" target="_blank" rel="noopener" aria-label="Open the Clover Eats website">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;margin=0&amp;color=0b2b2d&amp;bgcolor=ffffff&amp;data=https%3A%2F%2Feats.clover-x.in" width="110" height="110" alt="QR code for eats.clover-x.in">
+          </a>
+        </div>
+
+        <div class="actions">
+          <a class="primary-action" href="https://eats.clover-x.in" target="_blank" rel="noopener">Open website <span aria-hidden="true">↗</span></a>
+          <button class="share-action" type="button" id="share-card">Share card</button>
+        </div>
+      </div>
+    </article>
+    <p class="hint">Scan the QR code or tap the website to learn more.</p>
+  </main>
+
+  <script>
+    const shareButton = document.querySelector('#share-card');
+    shareButton.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Clover Eats',
+        text: 'QR ordering, kitchen operations and GST billing for restaurants.',
+        url: 'https://eats.clover-x.in'
+      };
+
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else {
+          await navigator.clipboard.writeText(shareData.url);
+          shareButton.textContent = 'Link copied';
+          window.setTimeout(() => { shareButton.textContent = 'Share card'; }, 1800);
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') window.location.href = shareData.url;
+      }
+    });
+  </script>
+</body>
+</html>
