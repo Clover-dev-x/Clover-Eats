@@ -163,7 +163,6 @@ details p { padding: 0 40px 22px 0; color: var(--muted); max-width: 38em; }
 .contact li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid #3d7775; }
 .contact li span { color: #d3e6e3; }
 .contact li a { font-weight: 650; font-size: 1.1rem; overflow-wrap: anywhere; }
-.contact-links { display: grid; gap: 4px; text-align: right; }
 .contact :focus-visible, .how :focus-visible { outline-color: var(--white); }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; padding-block: 28px; color: var(--muted); }
@@ -206,7 +205,6 @@ details p { padding: 0 40px 22px 0; color: var(--muted); max-width: 38em; }
   .always ul { grid-template-columns: 1fr; }
   .plan { padding: 26px 20px; }
   .money { padding: 20px; }
-  .contact-links { text-align: left; }
   th, td { padding: 11px 5px; font-size: .9rem; }
   th:first-child { padding-left: 14px; }
   td, thead th:not(:first-child) { width: 19%; }
